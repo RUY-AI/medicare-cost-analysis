@@ -16,6 +16,28 @@ CMS Medicare Inpatient Hospitals – by Provider and Service (data.cms.gov): abo
 - Tableau Public: interactive U.S. map of average payment by state with a DRG filter
 - Quality: core logic in src/, tested with pytest and GitHub Actions
 
+## Methodology note: weighted averages
+Each row in the data is one hospital's **average** payment for a diagnosis group, not one patient. Hospitals treat very different numbers of patients, so a simple average of hospital averages would count a hospital with 15 patients the same as one with 500.
+
+To get the true average payment per patient, I weight each hospital by its number of discharges:
+
+**Weighted average = Σ (average payment × discharges) / Σ (discharges)**
+
+Example for one state and one diagnosis group:
+
+| Hospital | Discharges | Average payment |
+| --- | --- | --- |
+| A | 500 | $10,000 |
+| B | 15 | $30,000 |
+
+- Simple average: ($10,000 + $30,000) / 2 = **$20,000** (misleading)
+- Weighted average: ($10,000 × 500 + $30,000 × 15) / 515 = **≈ $10,583** (true average per patient)
+
+In SQL:
+
+```sql
+SUM(Avg_Tot_Pymt_Amt * Tot_Dschrgs) / SUM(Tot_Dschrgs)
+```
 ## Tools
 Python, pandas, DuckDB SQL, Excel, Tableau Public, pytest, GitHub Actions
 
