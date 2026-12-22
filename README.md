@@ -51,5 +51,7 @@ Python, pandas, DuckDB SQL, Excel, Tableau Public, pytest, GitHub Actions
 To be added when the analysis is complete.
 
 ## How to run
+‘’'bash
 pip install -r requirements.txt
 pytest
+‘''
