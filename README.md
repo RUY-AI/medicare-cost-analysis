@@ -2,7 +2,7 @@
 
 ![tests](https://github.com/RUY-AI/medicare-cost-analysis/actions/workflows/tests.yml/badge.svg)
 
-Status: In progress (started December 2026)
+Status: In progress 
 
 ## Business question
 Why does Medicare pay so differently for the same inpatient treatment across states and hospitals, and how large is the gap between what hospitals charge and what Medicare pays?
